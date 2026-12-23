@@ -1,0 +1,73 @@
+TASK 1: SALES & DEMAND FORECASTING - MODEL EVALUATION REPORT
+Future Interns Machine Learning Internship
+======================================================================
+
+1. MISSING CALENDAR DATES INVESTIGATION
+   Total calendar days in daily_sales.csv: 374
+   Observed trading days (HasTransactions=True): 305
+   Missing calendar dates (HasTransactions=False): 69
+   Observed Saturdays: 0 / 53
+   Non-Saturday missing dates: 16 (all match Dec 2010 holiday closure or 2011 UK bank holidays)
+   Observed days with zero revenue: 0
+   Chosen treatment: Model observed trading days only (305 rows) rather than
+   treating closures/holidays as zero-revenue active days. Calendar lag_7 and
+   lag_14 align exact weekdays, with past-only expanding median fallback for
+   the rare holiday gaps.
+
+2. FEATURE ENGINEERING & LEAKAGE PREVENTION
+   Features (10): day_of_week, day_of_month, month, quarter, is_weekend, revenue_lag_1, revenue_lag_7, revenue_lag_14, rolling_mean_7, rolling_mean_14
+   Observed rows before warm-up: 305
+   Warm-up rows dropped (first 14 observed days): 14
+   Modeling rows retained: 291
+   Past-only imputed lag_7 holiday gaps: 11
+   Past-only imputed lag_14 holiday gaps: 16
+   All lag/rolling features use strictly prior dates (shift(1) before rolling).
+
+3. CHRONOLOGICAL TRAIN / TEST SPLIT (NO SHUFFLING)
+   Train set: 232 observed trading days (2010-12-17 to 2011-10-02)
+   Test set:  59 observed trading days (2011-10-03 to 2011-12-09)
+   Test actual revenue min: GBP 12,156.57 | median: GBP 53,692.50 | mean: GBP 55,616.77 | max: GBP 200,900.98
+   MAPE note: Safe to compute on observed trading days because every actual
+   value in the test set is strictly positive (> GBP 1). MAPE would be
+   undefined/misleading if zero-revenue closure days were included.
+
+4. MODEL PERFORMANCE COMPARISON (PRIMARY — ALL TEST DAYS, SORTED BY RMSE)
+                              Model   MAE_GBP  RMSE_GBP  MAPE_Pct  Min_Test_Actual_GBP
+Seasonal Naive (Lag-7 Same Weekday) 16,474.34 26,382.27     29.87            12,156.57
+                      Random Forest 18,936.82 28,412.29     30.86            12,156.57
+ Naive Baseline (Lag-1 Trading Day) 22,009.64 30,368.30     50.09            12,156.57
+                  Linear Regression 20,681.27 30,476.12     33.02            12,156.57
+               HistGradientBoosting 20,766.07 30,505.05     34.24            12,156.57
+
+   Best-performing model by RMSE: Seasonal Naive (Lag-7 Same Weekday)
+
+5. OUTLIER SENSITIVITY CHECK (EXCLUDING PEAK TEST DAY: 2011-12-09, GBP 200,900.98)
+                              Model  MAE_GBP_Excl_Peak  RMSE_GBP_Excl_Peak  MAPE_Pct_Excl_Peak
+Seasonal Naive (Lag-7 Same Weekday)          14,285.54           18,797.86               29.15
+                      Random Forest          16,696.22           20,951.35               30.11
+                  Linear Regression          18,299.19           22,578.68               32.22
+               HistGradientBoosting          18,502.06           23,406.10               33.52
+ Naive Baseline (Lag-1 Trading Day)          20,345.51           26,380.04               49.94
+
+6. ILLUSTRATIVE 7-TRADING-DAY FORWARD FORECAST (SATURDAYS SKIPPED)
+      Date DayOfWeek  ForecastRevenue_GBP
+2011-12-11    Sunday            24,477.47
+2011-12-12    Monday            88,620.84
+2011-12-13   Tuesday            56,558.83
+2011-12-14 Wednesday            75,315.55
+2011-12-15  Thursday            82,371.55
+2011-12-16    Friday           200,900.98
+2011-12-18    Sunday            24,477.47
+   Note: Multi-step recursive forecast using predicted values as subsequent
+   lag inputs. Ground truth is unavailable after 2011-12-09.
+
+7. KEY LIMITATIONS
+   - Single year of history (Dec 2010 - Dec 2011) prevents learning true
+     year-over-year seasonality.
+   - Dec 9, 2011 contains a partial-day extreme wholesale spike
+     (GBP 200,900.98, only 44 invoices), heavily increasing RMSE.
+   - Dataset includes non-product/service StockCodes (POST, DOT, M) and
+     lacks external drivers (promotions, weather, ad spend, stock levels).
+   - Test period falls in Q4 peak season (Oct-Dec), while training covers
+     mostly lower-volume months (Dec 2010 - Sep 2011).
+   - Recursive multi-step forecasts accumulate errors over longer horizons.

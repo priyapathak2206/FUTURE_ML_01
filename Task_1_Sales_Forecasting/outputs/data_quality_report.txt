@@ -1,0 +1,105 @@
+ONLINE RETAIL DATASET - DATA QUALITY & PREPARATION REPORT
+Task 1: Sales & Demand Forecasting | Future Interns ML Internship
+====================================================================
+
+1. RAW DATASET OVERVIEW
+   Source file: Online Retail.xlsx
+   Shape: 541,909 rows x 8 columns
+   Date range: 2010-12-01 08:26:00 to 2011-12-09 12:50:00
+   Unique InvoiceNo: 25,900
+   Unique StockCode: 4,070
+   Unique Description (excl. NaN): 4,223
+   Unique CustomerID (excl. NaN): 4,372
+   Unique Countries: 38
+
+2. RAW MISSING VALUES
+   - InvoiceNo: 0 (0.00%)
+   - StockCode: 0 (0.00%)
+   - Description: 1,454 (0.27%)
+   - Quantity: 0 (0.00%)
+   - InvoiceDate: 0 (0.00%)
+   - UnitPrice: 0 (0.00%)
+   - CustomerID: 135,080 (24.93%)
+   - Country: 0 (0.00%)
+
+3. RAW DUPLICATES & ANOMALIES
+   Exact duplicate rows (excluding first occurrence): 5,268
+   Total rows involved in duplicates (keep=False):    10,147
+   Cancelled invoices (InvoiceNo starts with 'C'):    9,288
+   Negative Quantity (< 0):                           10,624
+   Zero Quantity (== 0):                              0
+   Negative Quantity NOT marked cancelled:            1,336
+   Cancelled invoice with Quantity > 0:               0
+   Negative UnitPrice (< 0):                          2
+   Zero UnitPrice (== 0):                             2,515
+   Invalid UnitPrice (<= 0):                          2,517
+
+4. CLEANING AUDIT TRAIL (SEQUENTIAL)
+  - Original raw rows: 541,909 remaining (removed: 0)
+  - After removing exact duplicates: 536,641 remaining (removed: 5,268)
+  - After excluding cancelled invoices: 527,390 remaining (removed: 9,251)
+  - After excluding Quantity <= 0: 526,054 remaining (removed: 1,336)
+  - After excluding UnitPrice <= 0: 524,878 remaining (removed: 1,176)
+   Missing Description filled with 'Unknown' (post-dedup): 1,454
+   Blank Description filled with 'Unknown' (post-dedup):   0
+   Invalid InvoiceDate (NaT) after conversion:             0
+   Cleaned rows with Description == 'Unknown':             0
+   Total rows removed: 17,031 (3.14%)
+   Total rows retained: 524,878 (96.86%)
+
+5. CLEANED DATASET SUMMARY
+   Shape: 524,878 rows x 10 columns
+   Total Revenue: GBP 10,642,110.80
+   Total Quantity Sold: 5,572,420 units
+   Unique Invoices: 19,960
+   Unique Countries: 38
+   Missing CustomerID retained: 132,186 (25.18%)
+   Post-cleaning invalid counts:
+     - Duplicate rows remaining: 0
+     - Cancelled invoices remaining: 0
+     - Rows with Quantity <= 0: 0
+     - Rows with UnitPrice <= 0: 0
+     - Rows with Revenue <= 0: 0
+     - Rows with NaT InvoiceDate: 0
+
+6. DAILY AGGREGATION SUMMARY
+   Calendar date range: 2010-12-01 to 2011-12-09
+   Total calendar days: 374
+   Observed trading days: 305
+   Missing calendar dates: 69
+   Missing calendar dates by day of week:
+  - Saturday: 53 days
+  - Monday: 6 days
+  - Friday: 4 days
+  - Sunday: 3 days
+  - Tuesday: 1 days
+  - Wednesday: 1 days
+  - Thursday: 1 days
+   Observed days daily revenue stats (GBP):
+     - Min:    3,439.67
+     - Median: 29,526.29
+     - Mean:   34,892.17
+     - Max:    200,900.98
+   Observed days daily quantity stats (units):
+     - Min:    2,036
+     - Median: 16,135.00
+     - Mean:   18,270.23
+     - Max:    93,949
+
+7. TOP 5 COUNTRIES BY REVENUE
+  - United Kingdom: GBP 9,001,744.09 (84.59%)
+  - Netherlands: GBP 285,446.34 (2.68%)
+  - EIRE: GBP 283,140.52 (2.66%)
+  - Germany: GBP 228,678.40 (2.15%)
+  - France: GBP 209,625.37 (1.97%)
+
+8. OUTPUT FILES GENERATED
+   - data\cleaned_transactions.csv
+   - data\daily_sales.csv
+   - outputs\data_quality_report.txt
+   - outputs\daily_revenue_trend.png
+   - outputs\monthly_revenue.png
+   - outputs\top_countries.png
+
+NOTE: Original dataset data/Online Retail.xlsx was not modified.
+NOTE: No ML models were trained in this step.

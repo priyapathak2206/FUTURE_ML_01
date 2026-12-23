@@ -1,0 +1,6 @@
+Model,MAE_GBP,RMSE_GBP,MAPE_Pct,Min_Test_Actual_GBP
+Seasonal Naive (Lag-7 Same Weekday),16474.34,26382.27,29.87,12156.57
+Random Forest,18936.82,28412.29,30.86,12156.57
+Naive Baseline (Lag-1 Trading Day),22009.64,30368.3,50.09,12156.57
+Linear Regression,20681.27,30476.12,33.02,12156.57
+HistGradientBoosting,20766.07,30505.05,34.24,12156.57
