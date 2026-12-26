@@ -27,14 +27,6 @@ Build a machine learning workflow to analyze, categorize, or rank resumes based 
 - **Data Visualization:** Matplotlib, Seaborn
 - **Machine Learning:** Scikit-learn
 
-## Project Status
-
-| Task | Description | Status |
-| :--- | :--- | :--- |
-| [Task 1: Sales Forecasting](./Task_1_Sales_Forecasting/README.md) | Historical sales analysis and forecasting | Not Started |
-| [Task 2: Support Ticket Classification](./Task_2_Support_Ticket_Classification/README.md) | Automated customer support ticket categorization | Not Started |
-| [Task 3: Resume Screening](./Task_3_Resume_Screening/README.md) | Text-based resume screening workflow | Not Started |
-
 ## Repository Structure
 
 ```text
