@@ -1,0 +1,102 @@
+TASK 2: SUPPORT TICKET CLASSIFICATION - TF-IDF EXPERIMENT REPORT
+Future Interns Machine Learning Internship (Phase 4)
+==========================================================================
+
+1. INPUT & SCOPE
+   Input file (unmodified): data/processed_tickets.csv (13,983,087 bytes)
+   Shape: 16,338 rows x 9 columns
+   Text column: clean_text (0 missing, 0 empty)
+   Targets preserved verbatim: queue (10 classes), priority (3 classes)
+   Scope: TF-IDF feature extraction ONLY (no classifiers trained, no predictions)
+   Random seed: 42 | Test fraction: 20%
+
+2. RAW CORPUS VOCABULARY SUMMARY (clean_text)
+   Total whitespace tokens:          962,597
+   Unique whitespace tokens:         5,341
+   Tokens appearing once (hapax):    902 (16.89%)
+   Single-character tokens (17): 1, 2, 3, 4, 5, 6, 7, 8, 9, a, b, c, d, i, m, s, x
+
+3. STRATIFIED SPLITS (NO SHUFFLED LEAKAGE; FIT ON TRAIN ONLY)
+   queue split:    Train = 13,070 | Test = 3,268 | Index overlap = 0
+   priority split: Train = 13,070 | Test = 3,268 | Index overlap = 0
+   Duplicate clean_text indices: [3365, 3832]
+   Leakage audit (C1_unigram_default, queue split): 165 test-only raw terms | 0 leaked into vocab
+
+4. TF-IDF EXPERIMENT TABLE — queue-STRATIFIED SPLIT
+                        Config ngram_range  min_df  max_df max_features  sublinear_tf  Vocab_Size      Train_Shape      Test_Shape  Train_Sparsity_%  Train_Sparse_MB  Test_Sparse_MB  Train_Dense_Equiv_MB  Memory_Reduction_x
+            C1_unigram_default      (1, 1)       1     1.0         None         False        4901  (13,070, 4,901)  (3,268, 4,901)           99.0686            6.878           1.717                 488.7                71.1
+        C2_unigram_min3_max090      (1, 1)       3     0.9         None         False        3583  (13,070, 3,583)  (3,268, 3,583)           98.7298            6.857           1.711                 357.3                52.1
+    C3_unigram_min3_max090_10k      (1, 1)       3     0.9        10000         False        3583  (13,070, 3,583)  (3,268, 3,583)           98.7298            6.857           1.711                 357.3                52.1
+                C4_bigram_min2      (1, 2)       2     1.0         None         False       46158 (13,070, 46,158) (3,268, 46,158)           99.7883           14.664           3.581                4602.7               313.9
+     C5_bigram_min3_max090_20k      (1, 2)       3     0.9        20000         False       20000 (13,070, 20,000) (3,268, 20,000)           99.5382           13.864           3.421                1994.3               143.8
+C6_bigram_min3_max090_10k_subl      (1, 2)       3     0.9        10000          True       10000 (13,070, 10,000) (3,268, 10,000)           99.1328           13.020           3.227                 997.2                76.6
+
+5. TF-IDF EXPERIMENT TABLE — priority-STRATIFIED SPLIT
+                        Config ngram_range  min_df  max_df max_features  sublinear_tf  Vocab_Size      Train_Shape      Test_Shape  Train_Sparsity_%  Train_Sparse_MB  Test_Sparse_MB  Train_Dense_Equiv_MB  Memory_Reduction_x
+            C1_unigram_default      (1, 1)       1     1.0         None         False        4909  (13,070, 4,909)  (3,268, 4,909)           99.0684            6.890           1.705                 489.5                71.0
+        C2_unigram_min3_max090      (1, 1)       3     0.9         None         False        3628  (13,070, 3,628)  (3,268, 3,628)           98.7432            6.870           1.700                 361.8                52.7
+    C3_unigram_min3_max090_10k      (1, 1)       3     0.9        10000         False        3628  (13,070, 3,628)  (3,268, 3,628)           98.7432            6.870           1.700                 361.8                52.7
+                C4_bigram_min2      (1, 2)       2     1.0         None         False       46131 (13,070, 46,131) (3,268, 46,131)           99.7879           14.685           3.561                4600.0               313.3
+     C5_bigram_min3_max090_20k      (1, 2)       3     0.9        20000         False       20000 (13,070, 20,000) (3,268, 20,000)           99.5377           13.881           3.405                1994.3               143.7
+C6_bigram_min3_max090_10k_subl      (1, 2)       3     0.9        10000          True       10000 (13,070, 10,000) (3,268, 10,000)           99.1319           13.035           3.214                 997.2                76.5
+
+6. TOP 15 GLOBAL TERMS BY MEAN TF-IDF (C5_bigram_min3_max090_20k, queue TRAIN SET)
+    Term  Mean_TFIDF
+     the      0.0566
+      to      0.0480
+     and      0.0396
+    data      0.0316
+     for      0.0247
+     you      0.0235
+      in      0.0233
+      on      0.0219
+      we      0.0214
+    with      0.0207
+security      0.0197
+     our      0.0187
+    this      0.0183
+   issue      0.0182
+    have      0.0174
+
+7. TOP 8 DISTINCTIVE TERMS PER queue CLASS (mean_in - mean_out, TRAIN ONLY)
+                          Class  Train_Count                                                                        Top_Distinctive_Terms
+           Billing and Payments         1276            billing, payment, the billing, subscription, you, options, charges, discrepancies
+               Customer Service         1928                   strategies, on, you, for, details, details on, information on, integration
+                General Inquiry          189             engagement, enhance, our, improve, audience, results, engagement and, smart home
+                Human Resources          278 employee, onboarding, employees, hr, access, incident, investment optimization, the employee
+                     IT Support         1554               network, devices, software, server, connectivity, tools, system, digital tools
+                Product Support         2458                        engagement, brand, campaigns, campaign, not, data, targeting, metrics
+          Returns and Exchanges          656               returns, investment, investment returns, return, engagement, models, of, brand
+            Sales and Pre-Sales          410                    solutions, information on, about, sales, saas, brand, pricing, strategies
+Service Outages and Maintenance          531    service, outage, outages, disruption, service outage, impacting, maintenance, disruptions
+              Technical Support         3790                             issue, the, problem, software, the issue, breach, system, issues
+
+8. TOP 8 DISTINCTIVE TERMS PER priority CLASS (mean_in - mean_out, TRAIN ONLY)
+ Class  Train_Count                                                               Top_Distinctive_Terms
+  high         5077                 system, outage, service, critical, server, outages, urgent, crashes
+   low         2699                   you, integration, about, details, options, for, your, information
+medium         5294 strategies, on, details on, about, with, digital, digital strategies, problems with
+
+9. CONTRACTION TOKENIZATION AUDIT (NO SILENT CSV CHANGES)
+                 Pattern  Tickets Affected  Share (%)
+          i m (from I'm)                60       0.37
+        i ve (from I've)                55       0.34
+          i d (from I'd)                 4       0.02
+        i ll (from I'll)                 0       0.00
+        it s (from it's)                83       0.51
+      we re (from we're)                16       0.10
+      we ve (from we've)                81       0.50
+    you re (from you're)                16       0.10
+  they re (from they're)                 0       0.00
+    that s (from that's)                 2       0.01
+  there s (from there's)                23       0.14
+ve (standalone fragment)               150       0.92
+re (standalone fragment)                32       0.20
+ll (standalone fragment)                 0       0.00
+   Note: Scikit-learn default token_pattern requires >=2 word characters, so
+   1-char fragments ('i','m','s','d') are ignored automatically, while 2-char
+   fragments ('ve','re','ll') remain in the vocabulary. Recommend expanding
+   remaining non-negation contractions cleanly in Phase 5 (or A/B testing both)
+   without modifying the existing processed_tickets.csv.
+
+NOTE: No ML classifiers were trained and no CSV files were modified.

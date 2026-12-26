@@ -1,0 +1,12 @@
+Model,Algorithm,Features,Class_Weight,CV_Macro_F1_Mean,CV_Macro_F1_Std,Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Weighted_F1,Train_Time_Sec,Predict_Time_Sec
+LinearSVC (balanced) | bigram_20k,LinearSVC,bigram_20k,balanced,0.6316,0.0139,0.6487,0.6603,0.6679,0.663,0.6483,2.4287,0.2281
+LinearSVC (default) | bigram_20k,LinearSVC,bigram_20k,none,0.6282,0.0139,0.6536,0.7684,0.6068,0.6648,0.6529,2.1272,0.2873
+LogisticRegression (balanced) | bigram_20k,LogisticRegression,bigram_20k,balanced,0.5016,0.0127,0.5095,0.4832,0.5764,0.515,0.5103,4.3129,0.2623
+LinearSVC (default) | unigram,LinearSVC,unigram,none,0.4965,0.0107,0.5309,0.6311,0.4738,0.5246,0.5273,2.3249,0.1327
+LinearSVC (balanced) | unigram,LinearSVC,unigram,balanced,0.4832,0.0075,0.5058,0.4679,0.565,0.4998,0.5087,2.1191,0.1162
+LogisticRegression (balanced) | unigram,LogisticRegression,unigram,balanced,0.4089,0.0102,0.4232,0.3927,0.5101,0.4166,0.4288,2.1328,0.1214
+LogisticRegression (default) | bigram_20k,LogisticRegression,bigram_20k,none,0.3678,0.01,0.5101,0.7492,0.3447,0.3821,0.4818,6.1035,0.2389
+LogisticRegression (default) | unigram,LogisticRegression,unigram,none,0.3551,0.0079,0.4676,0.6759,0.3282,0.3654,0.444,2.4464,0.1221
+MultinomialNB | unigram,MultinomialNB,unigram,none,0.2042,0.0061,0.4009,0.5839,0.219,0.2164,0.3428,0.5235,0.1208
+MultinomialNB | bigram_20k,MultinomialNB,bigram_20k,none,0.1853,0.0055,0.4018,0.4751,0.2085,0.1991,0.3353,1.2578,0.2308
+Dummy (most_frequent) | baseline,DummyClassifier,baseline,none,0.045,0.0,0.2898,0.029,0.1,0.0449,0.1302,1.3438,0.382

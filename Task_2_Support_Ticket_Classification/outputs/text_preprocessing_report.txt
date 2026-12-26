@@ -1,0 +1,92 @@
+TASK 2: SUPPORT TICKET CLASSIFICATION - TEXT PREPROCESSING REPORT
+Future Interns Machine Learning Internship
+======================================================================
+
+1. INPUT & OUTPUT FILES
+   Original raw CSV (unmodified): data/customer_support_tickets.csv (25,996,354 bytes)
+   Processed CSV output:          data/processed_tickets.csv (13,983,087 bytes)
+   Scope: Text preprocessing only (no TF-IDF, no ML models trained)
+
+2. TOKENIZER SELECTION
+   Selected library: NLTK 3.9.2 (TreebankWordTokenizer)
+   Why NLTK over spaCy: NLTK is already installed, lightweight, beginner-friendly,
+   and TreebankWordTokenizer executes 100% offline without requiring punkt_tab
+   or downloading large spaCy language models.
+   Stopword strategy: Preserved at this stage so negations ('not', 'no', 'never',
+   'nor', 'neither') and short contextual words remain intact for Phase 4.
+
+3. RECORD COUNTS BEFORE & AFTER
+   Raw dataset (all languages): 28,587 rows x 16 columns
+   English-only subset:         16,338 rows (removed 12,249 German rows)
+   After preprocessing:         16,338 rows x 9 columns (0 English rows dropped)
+   Missing subject retained:    2,607 rows (flagged via subject_missing=True)
+
+4. PRE-CLEANING ARTIFACTS DETECTED (ENGLISH ticket_text)
+   - html_entities: 0 rows
+   - html_br_tags: 343 rows
+   - literal_backslash_n: 740 rows
+   - angle_placeholders: 186 rows
+   - square_placeholders: 136 rows
+   - negation_words_raw: 1,957 rows
+   - Negation words after cleaning: 1,970 rows
+   - Remaining '<br' after cleaning: 0 rows
+   - Remaining literal '\n' after cleaning: 0 rows
+
+5. DATA QUALITY CHECKS ON processed_tickets.csv
+   Missing values:
+     - language: 0
+     - queue: 0
+     - priority: 0
+     - type: 0
+     - version: 0
+     - subject_missing: 0
+     - ticket_text: 0
+     - clean_text: 0
+     - token_count: 0
+   Empty ticket_text rows:     0
+   Empty clean_text rows:      0
+   Zero-token rows:            0
+   Duplicate ticket_text rows: 0
+   Duplicate clean_text rows:  1
+   Exact duplicate full rows:  0
+   Label integrity: Verified queue & priority match original English rows 100%.
+
+6. TOKEN COUNT SUMMARY
+count    16338.00
+mean        58.92
+std         27.05
+min          2.00
+5%          15.00
+25%         36.00
+50%         60.00
+75%         83.00
+95%         96.00
+max        175.00
+
+7. CLASS DISTRIBUTIONS AFTER FILTERING (ENGLISH-ONLY)
+   queue (10 classes):
+     - Technical Support: 4,737 (28.99%)
+     - Product Support: 3,073 (18.81%)
+     - Customer Service: 2,410 (14.75%)
+     - IT Support: 1,942 (11.89%)
+     - Billing and Payments: 1,595 (9.76%)
+     - Returns and Exchanges: 820 (5.02%)
+     - Service Outages and Maintenance: 664 (4.06%)
+     - Sales and Pre-Sales: 513 (3.14%)
+     - Human Resources: 348 (2.13%)
+     - General Inquiry: 236 (1.44%)
+   priority (3 classes):
+     - medium: 6,618 (40.51%)
+     - high: 6,346 (38.84%)
+     - low: 3,374 (20.65%)
+
+8. KEY CLEANING DECISIONS & INFORMATION LOSS NOTES
+   - Lowercasing reduces sparsity but loses capitalization/acronym cues.
+   - Removing <br> and literal \n removes formatting noise and paragraph breaks.
+   - Mapping <tel_num>/<acc_num>/<email>/[date] to *_token preserves presence
+     signal while dropping bracket noise; generic name signatures are removed.
+   - Expanding negation contractions preserves explicit 'not' tokens.
+   - Removing punctuation-only tokens loses '!' and '?' urgency cues.
+   - German rows (12,249) are excluded from English-only processed_tickets.csv.
+
+NOTE: Original customer_support_tickets.csv was never modified.

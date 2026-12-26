@@ -1,0 +1,159 @@
+TASK 2: SUPPORT TICKET CLASSIFICATION - DATASET INSPECTION REPORT
+Future Interns Machine Learning Internship
+======================================================================
+
+1. DATASET SOURCE & FILE
+   Official source: https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets
+   Selected file:   aa_dataset-tickets-multi-lang-5-2-50-version.csv
+   Saved locally:   data/customer_support_tickets.csv
+   File size:       25,996,354 bytes
+   License (HF):    CC-BY-NC-4.0 (Creative Commons Attribution-NonCommercial 4.0)
+   Status:          Inspection only (original CSV untouched; no preprocessing or ML)
+
+2. SHAPE & COLUMNS
+   Shape: 28,587 rows x 16 columns
+   Columns & dtypes:
+     - subject: object
+     - body: object
+     - answer: object
+     - type: object
+     - queue: object
+     - priority: object
+     - language: object
+     - version: int64
+     - tag_1: object
+     - tag_2: object
+     - tag_3: object
+     - tag_4: object
+     - tag_5: object
+     - tag_6: object
+     - tag_7: object
+     - tag_8: object
+
+3. MISSING VALUES (FULL DATASET)
+   - subject: 3,838 (13.43%)
+   - body: 0 (0.00%)
+   - answer: 7 (0.02%)
+   - type: 0 (0.00%)
+   - queue: 0 (0.00%)
+   - priority: 0 (0.00%)
+   - language: 0 (0.00%)
+   - version: 0 (0.00%)
+   - tag_1: 0 (0.00%)
+   - tag_2: 13 (0.05%)
+   - tag_3: 136 (0.48%)
+   - tag_4: 3,058 (10.70%)
+   - tag_5: 14,042 (49.12%)
+   - tag_6: 22,713 (79.45%)
+   - tag_7: 26,547 (92.86%)
+   - tag_8: 28,022 (98.02%)
+
+4. EXACT DUPLICATES
+   Exact full-row duplicates (excl. first): 0
+   Total rows involved (keep=False):        0
+
+5. LANGUAGE COUNTS
+   English ('en'): 16,338 (57.15%)
+   German  ('de'): 12,249 (42.85%)
+   Other/missing:  0
+   English-only subset shape: 16,338 rows x 16 columns
+   Exact duplicates inside English subset: 0
+
+6. LABEL DISTRIBUTIONS (FULL DATASET)
+   queue:
+     - Technical Support: 8,362 (29.25%)
+     - Product Support: 5,252 (18.37%)
+     - Customer Service: 4,268 (14.93%)
+     - IT Support: 3,433 (12.01%)
+     - Billing and Payments: 2,788 (9.75%)
+     - Returns and Exchanges: 1,437 (5.03%)
+     - Service Outages and Maintenance: 1,148 (4.02%)
+     - Sales and Pre-Sales: 918 (3.21%)
+     - Human Resources: 576 (2.01%)
+     - General Inquiry: 405 (1.42%)
+   priority:
+     - medium: 11,515 (40.28%)
+     - high: 11,178 (39.10%)
+     - low: 5,894 (20.62%)
+   type:
+     - Incident: 11,466 (40.11%)
+     - Request: 8,187 (28.64%)
+     - Problem: 6,012 (21.03%)
+     - Change: 2,922 (10.22%)
+   version:
+     - 400: 18,599 (65.06%)
+     - 52: 9,119 (31.90%)
+     - 51: 869 (3.04%)
+
+7. LABEL DISTRIBUTIONS (ENGLISH-ONLY SUBSET)
+   queue:
+     - Technical Support: 4,737 (28.99%)
+     - Product Support: 3,073 (18.81%)
+     - Customer Service: 2,410 (14.75%)
+     - IT Support: 1,942 (11.89%)
+     - Billing and Payments: 1,595 (9.76%)
+     - Returns and Exchanges: 820 (5.02%)
+     - Service Outages and Maintenance: 664 (4.06%)
+     - Sales and Pre-Sales: 513 (3.14%)
+     - Human Resources: 348 (2.13%)
+     - General Inquiry: 236 (1.44%)
+   priority:
+     - medium: 6,618 (40.51%)
+     - high: 6,346 (38.84%)
+     - low: 3,374 (20.65%)
+   type:
+     - Incident: 6,571 (40.22%)
+     - Request: 4,665 (28.55%)
+     - Problem: 3,397 (20.79%)
+     - Change: 1,705 (10.44%)
+
+8. TEXT COMPLETENESS (SUBJECT & BODY)
+                      NaN (missing)  Empty string ('')  Whitespace-only  Total blank/missing  Non-empty rows
+Subset       Column                                                                                         
+Full dataset subject           3838                  0                0                 3838           24749
+             body                 0                  0                0                    0           28587
+English-only subject           2607                  0                0                 2607           13731
+             body                 0                  0                0                    0           16338
+   Rows where BOTH subject and body are blank/missing — Full: 0 | EN: 0
+
+9. TEXT LENGTH STATISTICS (NON-NULL ROWS)
+                        count    mean     std  min    25%    50%    75%    95%     max
+Full subject (chars)  24749.0   44.52   19.52  3.0   33.0   42.0   53.0   75.0   675.0
+Full subject (words)  24749.0    5.38    2.43  1.0    4.0    5.0    6.0    9.0    77.0
+Full body (chars)     28587.0  387.26  200.13  6.0  219.0  386.0  551.0  700.0  1469.0
+Full body (words)     28587.0   53.50   27.75  1.0   30.0   54.0   78.0   92.0   175.0
+EN subject (chars)    13731.0   43.61   15.53  3.0   33.0   42.0   52.0   71.0   234.0
+EN subject (words)    13731.0    5.69    2.09  1.0    4.0    5.0    7.0    9.0    29.0
+EN body (chars)       16338.0  367.89  179.89  6.0  214.0  377.0  533.0  604.0  1147.0
+EN body (words)       16338.0   53.86   26.93  1.0   31.0   55.0   78.0   90.0   168.0
+
+10. LABEL SUITABILITY SUMMARY
+      Subset Target Column  Classes (non-null)  Missing Labels             Largest Class        Smallest Class  Imbalance Ratio (max/min)
+Full dataset         queue                  10               0 Technical Support (8,362) General Inquiry (405)                      20.65
+Full dataset      priority                   3               0           medium (11,515)           low (5,894)                       1.95
+Full dataset          type                   4               0         Incident (11,466)        Change (2,922)                       3.92
+English-only         queue                  10               0 Technical Support (4,737) General Inquiry (236)                      20.07
+English-only      priority                   3               0            medium (6,618)           low (3,374)                       1.96
+English-only          type                   4               0          Incident (6,571)        Change (1,705)                       3.85
+
+11. DUPLICATE / TEMPLATE / PLACEHOLDER CHECK
+                                 Full dataset  English-only
+Rows                                    28587         16338
+Unique subjects (excl. NaN)             24749         13731
+Duplicate subject rows                      0             0
+Unique bodies (excl. NaN)               28587         16338
+Duplicate body rows                         0             0
+Duplicate (subject, body) pairs             0             0
+   Identical (subject, body) groups with >1 queue label:    0
+   Identical (subject, body) groups with >1 priority label: 0
+   English bodies with <placeholder> tokens: 518 (3.17%)
+   English bodies with {placeholder} tokens: 0 (0.00%)
+   English bodies with [placeholder] tokens: 136 (0.83%)
+   Unique 6-word opening prefixes (EN): 9,499 / 16,338
+   Share covered by top 10 opening prefixes (EN): 6.73%
+
+12. PII PATTERN AUDIT (DISPLAY-ONLY MASKING APPLIED IN NOTEBOOK)
+   Rows with email-like patterns in body (full dataset): 0
+   Rows with phone-like patterns in body (full dataset): 1
+
+NOTE: Original CSV was preserved unchanged. No preprocessing or ML training was performed.

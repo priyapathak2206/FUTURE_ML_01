@@ -1,0 +1,91 @@
+TASK 2: SUPPORT TICKET CLASSIFICATION - MODEL EVALUATION REPORT
+Future Interns Machine Learning Internship (Phase 5)
+==============================================================================
+
+1. DATASET, SOURCE, LICENSE & ATTRIBUTION
+   Source:    https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets
+   File:      aa_dataset-tickets-multi-lang-5-2-50-version.csv (local: customer_support_tickets.csv)
+   License:   CC-BY-NC-4.0 (Creative Commons Attribution-NonCommercial 4.0)
+   Credit:    Tobias Bück / Softoft
+   Nature:    Synthetically generated multilingual customer support emails (English subset used)
+   Input:     data/processed_tickets.csv (16,338 English rows; clean_text; labels unmodified)
+
+2. EXPERIMENTAL PROTOCOL & LEAKAGE PREVENTION
+   Random seed: 42 | Stratified 80/20 splits (separate for queue and priority)
+   Train rows: 13,070 | Test rows: 3,268 | Index overlap: 0
+   Oversampling before split: None
+   Vectorization: TfidfVectorizer wrapped inside Scikit-learn Pipeline (fit on train only)
+   TF-IDF configs compared: unigram (1,1, min_df=3, max_df=0.90, max_features=10k)
+                            bigram_20k (1,2, min_df=3, max_df=0.90, max_features=20k)
+   Model selection rule: 5-fold Stratified CV Macro F1 on TRAINING SET ONLY
+   (test set never used for tuning or model selection)
+   MultinomialNB note: class_weight is unsupported by MultinomialNB and was not passed.
+
+3. CATEGORY (queue - 10 CLASSES) MODEL COMPARISON (SORTED BY TRAIN CV MACRO F1)
+                                     Model  CV_Macro_F1_Mean  Accuracy  Macro_Precision  Macro_Recall  Macro_F1  Weighted_F1  Train_Time_Sec  Predict_Time_Sec
+         LinearSVC (balanced) | bigram_20k            0.6316    0.6487           0.6603        0.6679    0.6630       0.6483          2.4287            0.2281
+          LinearSVC (default) | bigram_20k            0.6282    0.6536           0.7684        0.6068    0.6648       0.6529          2.1272            0.2873
+LogisticRegression (balanced) | bigram_20k            0.5016    0.5095           0.4832        0.5764    0.5150       0.5103          4.3129            0.2623
+             LinearSVC (default) | unigram            0.4965    0.5309           0.6311        0.4738    0.5246       0.5273          2.3249            0.1327
+            LinearSVC (balanced) | unigram            0.4832    0.5058           0.4679        0.5650    0.4998       0.5087          2.1191            0.1162
+   LogisticRegression (balanced) | unigram            0.4089    0.4232           0.3927        0.5101    0.4166       0.4288          2.1328            0.1214
+ LogisticRegression (default) | bigram_20k            0.3678    0.5101           0.7492        0.3447    0.3821       0.4818          6.1035            0.2389
+    LogisticRegression (default) | unigram            0.3551    0.4676           0.6759        0.3282    0.3654       0.4440          2.4464            0.1221
+                   MultinomialNB | unigram            0.2042    0.4009           0.5839        0.2190    0.2164       0.3428          0.5235            0.1208
+                MultinomialNB | bigram_20k            0.1853    0.4018           0.4751        0.2085    0.1991       0.3353          1.2578            0.2308
+          Dummy (most_frequent) | baseline            0.0450    0.2898           0.0290        0.1000    0.0449       0.1302          1.3438            0.3820
+   Selected best queue model (by Train CV Macro F1): LinearSVC (balanced) | bigram_20k
+
+4. PRIORITY (priority - 3 CLASSES) MODEL COMPARISON (SORTED BY TRAIN CV MACRO F1)
+                                     Model  CV_Macro_F1_Mean  Accuracy  Macro_Precision  Macro_Recall  Macro_F1  Weighted_F1  Train_Time_Sec  Predict_Time_Sec
+         LinearSVC (balanced) | bigram_20k            0.6392    0.6744           0.6663        0.6632    0.6647       0.6741          1.8221            0.2176
+          LinearSVC (default) | bigram_20k            0.6372    0.6796           0.6842        0.6537    0.6639       0.6769          1.9432            0.2584
+LogisticRegression (balanced) | bigram_20k            0.5823    0.6111           0.5992        0.6121    0.6030       0.6130          1.9971            0.2261
+ LogisticRegression (default) | bigram_20k            0.5463    0.6141           0.6332        0.5646    0.5728       0.6015          2.2252            0.2335
+            LinearSVC (balanced) | unigram            0.5272    0.5606           0.5462        0.5508    0.5482       0.5612          1.2416            0.1011
+             LinearSVC (default) | unigram            0.5247    0.5655           0.5616        0.5310    0.5382       0.5593          1.2661            0.1304
+   LogisticRegression (balanced) | unigram            0.5022    0.5251           0.5170        0.5310    0.5186       0.5279          0.8316            0.1160
+    LogisticRegression (default) | unigram            0.4854    0.5435           0.5564        0.4938    0.4978       0.5287          0.9301            0.1016
+                MultinomialNB | bigram_20k            0.3910    0.5150           0.6389        0.4382    0.4023       0.4656          1.0620            0.2137
+                   MultinomialNB | unigram            0.3849    0.4920           0.5762        0.4239    0.4004       0.4531          0.4098            0.0953
+          Dummy (most_frequent) | baseline            0.1922    0.4051           0.1350        0.3333    0.1922       0.2336          0.9538            0.1886
+   Selected best priority model (by Train CV Macro F1): LinearSVC (balanced) | bigram_20k
+
+5. LABEL NOISE AUDIT (CATEGORY queue, TRAINING SET ONLY)
+   Best queue model (by Train 5-Fold CV Macro F1): LinearSVC (balanced) | bigram_20k
+   Cross-label nearest-neighbor cosine sim >= 0.80 (train): 4 (0.03%)
+   Cross-label nearest-neighbor cosine sim >= 0.85 (train): 2 (0.02%)
+   Cross-label nearest-neighbor cosine sim >= 0.90 (train): 0 (0.00%)
+   Top 5 conflicting-queue near-duplicate pairs (train):
+     - sim=0.8928 | Service Outages and Maintenance vs Billing and Payments | 'could you provide details on digital strategies that enhance brand growth t'
+     - sim=0.8214 | Product Support vs Human Resources | 'hospital systems security breach security breach detected in hospital syste'
+     - sim=0.7910 | Product Support vs IT Support | 'secure medical data management systems improve security measures for medica'
+     - sim=0.7838 | Product Support vs General Inquiry | 'assistance required in data analytics is it possible to receive guidance on'
+     - sim=0.7808 | Technical Support vs Customer Service | 'could you provide details on customized data analytics services for investm'
+
+6. KEY LIMITATIONS
+   - Synthetic dataset: results reflect synthetic phrasing and labeling patterns
+     and may not generalize directly to real-world production helpdesk logs.
+   - Label noise / ambiguity: very similar tickets appear under different queue
+     labels (e.g., investment analytics under IT Support vs. Billing and Payments,
+     and 'investment returns' under Returns and Exchanges).
+   - Severe queue imbalance (20.07x): minority classes such as General Inquiry
+     remain challenging compared to majority Technical Support tickets.
+   - Text-only features: punctuation ('!', '?'), capitalization, and non-negation
+     contraction remnants ('ve', 're') were excluded/altered in Phase 3; German
+     tickets (12,249 rows) are excluded from this English-only pipeline.
+   - Model scope: classical linear/naive-Bayes TF-IDF models only (no fine-tuned
+     transformers evaluated).
+
+7. GENERATED OUTPUTS
+   - notebooks/04_category_classification.ipynb
+   - notebooks/05_priority_classification.ipynb
+   - outputs/category_model_comparison.csv
+   - outputs/priority_model_comparison.csv
+   - outputs/category_confusion_matrices.png
+   - outputs/priority_confusion_matrices.png
+   - outputs/category_model_performance.png
+   - outputs/priority_model_performance.png
+   - outputs/model_evaluation_report.txt
+
+NOTE: Original customer_support_tickets.csv and processed_tickets.csv were not modified.
