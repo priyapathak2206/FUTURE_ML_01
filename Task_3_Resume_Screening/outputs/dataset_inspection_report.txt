@@ -1,0 +1,88 @@
+TASK 3: RESUME SCREENING - DATASET INSPECTION REPORT (PHASE 1)
+Future Interns Machine Learning Internship
+========================================================================
+
+1. DATASET SOURCE, LICENSE & FILE
+   Canonical source: https://www.kaggle.com/datasets/snehaanbhawal/resume-dataset
+   Download mirror:  https://huggingface.co/datasets/opensporks/resumes (Resume/Resume.csv)
+   Mirror metadata:  converted_from=kaggle, kaggle_id=snehaanbhawal/resume-dataset
+   License:          CC0-1.0 (Public Domain)
+   Scope downloaded: CSV only (NO PDF archive downloaded)
+   Local path:       data/raw/Resume.csv (preserved unchanged)
+   File size:        56,273,235 bytes (53.67 MB)
+
+2. SHAPE, COLUMNS & DATA TYPES
+   Shape: 2,484 rows x 4 columns
+   - ID: int64
+   - Resume_str: object
+   - Resume_html: object
+   - Category: object
+
+3. MISSING VALUES & EMPTY TEXT CHECK
+     Column  NaN  Empty_String  Whitespace_Only  Total_Blank  Blank_%
+         ID    0             0                0            0     0.00
+ Resume_str    0             0                1            1     0.04
+Resume_html    0             0                0            0     0.00
+   Category    0             0                0            0     0.00
+
+4. DUPLICATES
+   Exact full-row duplicates: 0
+   Duplicate ID values:       0
+   Duplicate Resume_str:      2
+   Duplicate Resume_html:     2
+
+5. CATEGORY COUNTS
+   Unique categories: 24
+   - INFORMATION-TECHNOLOGY: 120 (4.83%)
+   - BUSINESS-DEVELOPMENT: 120 (4.83%)
+   - ADVOCATE: 118 (4.75%)
+   - CHEF: 118 (4.75%)
+   - ENGINEERING: 118 (4.75%)
+   - ACCOUNTANT: 118 (4.75%)
+   - FINANCE: 118 (4.75%)
+   - FITNESS: 117 (4.71%)
+   - AVIATION: 117 (4.71%)
+   - SALES: 116 (4.67%)
+   - BANKING: 115 (4.63%)
+   - HEALTHCARE: 115 (4.63%)
+   - CONSULTANT: 115 (4.63%)
+   - CONSTRUCTION: 112 (4.51%)
+   - PUBLIC-RELATIONS: 111 (4.47%)
+   - HR: 110 (4.43%)
+   - DESIGNER: 107 (4.31%)
+   - ARTS: 103 (4.15%)
+   - TEACHER: 102 (4.11%)
+   - APPAREL: 97 (3.90%)
+   - DIGITAL-MEDIA: 96 (3.86%)
+   - AGRICULTURE: 63 (2.54%)
+   - AUTOMOBILE: 36 (1.45%)
+   - BPO: 22 (0.89%)
+
+6. RESUME_STR LENGTH & FORMATTING AUDIT
+       Characters    Words
+count     2484.00  2484.00
+mean      6295.31   811.33
+std       2769.25   371.01
+min         21.00     0.00
+5%        2436.15   302.15
+25%       5160.00   651.00
+50%       5886.50   757.00
+75%       7227.25   933.00
+95%      10792.60  1398.70
+max      38842.00  5190.00
+   Resumes with < 50 words:          1
+   Resumes with < 10 words:          1
+   HTML entities in Resume_str:      8
+   HTML tags in Resume_str:          0
+   'City , State' markers:           2,362 (95.09%)
+   'Company Name' markers:           2,483 (99.96%)
+
+7. PII PATTERN AUDIT (DISPLAY-ONLY REDACTION APPLIED)
+                     PII_Pattern  Resumes_Matching  Share_%
+             Email-like patterns                19     0.76
+             Phone-like patterns                57     2.29
+URL / LinkedIn / GitHub patterns                99     3.99
+ SSN-like patterns (XXX-XX-XXXX)                 0     0.00
+
+NOTE: Original data/raw/Resume.csv was NOT modified. No preprocessing,
+skill extraction, or matching/ranking models were implemented in Phase 1.

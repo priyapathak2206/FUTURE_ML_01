@@ -1,0 +1,111 @@
+TASK 3: RESUME SCREENING - SKILL EXTRACTION REPORT (PHASE 3)
+Future Interns Machine Learning Internship
+========================================================================
+
+1. SCOPE & IMPORTANT DISCLAIMER
+   Phase 3 implements technical job descriptions and rule-based skill extraction ONLY.
+   No resume-job similarity scores, candidate rankings, or hiring decisions were generated.
+   The 3 job descriptions are project-created SAMPLE descriptions, not actual vacancies.
+   No extraction accuracy/F1 score is claimed because no manually labeled skill
+   ground-truth evaluation dataset exists for these 2,481 resumes.
+
+2. EXTRACTION METHOD & TAXONOMY
+   Module: src/skill_extractor.py (pure Python stdlib regex engine)
+   Total canonical skills: 129 across 7 categories
+                         Category  Canonical_Skill_Count
+            Programming Languages                     17
+                  Web Development                     18
+Data Science and Machine Learning                     22
+                        Databases                     16
+                 Cloud and DevOps                     17
+                   Data Analytics                     20
+             Tools and Frameworks                     19
+   Key safeguards:
+     - Symbol-safe boundaries for C++, C#, .NET, Node.js, SQL, CI/CD.
+     - Context-aware matching for R, C, Go (avoids 'R&D', 'Vitamin C', verb 'go').
+     - Case-sensitive acronyms (ML, JS, AWS, SAS, SPSS, BI, ETL, KPI) & titlecase Excel.
+     - Negative lookahead so 'JavaScript' does not trigger 'Java'.
+     - Same extract_skills() function applied identically to resumes and JDs.
+
+3. VALIDATION UNIT TESTS
+   Result: 7/7 PASSED
+   - [PASS] Known core skills
+   - [PASS] Synonyms map to canonical names
+   - [PASS] Special symbols preserved (C++, C#, .NET, Node.js, SQL, CI/CD)
+   - [PASS] False positive guard — ordinary words
+   - [PASS] Context-aware R & Go detection
+   - [PASS] Java vs JavaScript distinction
+   - [PASS] Empty / whitespace / None / NaN inputs
+
+4. RESUME EXTRACTION SUMMARY (data/resumes_with_skills.csv)
+   Resumes processed: 2,481 (ID, Category, clean_resume_text unchanged)
+   Resumes with >= 1 skill: 1,399 (56.39%)
+   Resumes with 0 skills:   1,082 (43.61%)
+   Distinct skills detected >= 1 time: 99 / 129
+   skill_count summary:
+count    2481.00
+mean        1.36
+std         2.59
+min         0.00
+25%         0.00
+50%         1.00
+75%         1.00
+90%         3.00
+95%         5.00
+max        33.00
+
+5. TOP 15 DETECTED SKILLS ACROSS RESUMES
+                skill              category  resume_count  percentage_of_resumes
+                Excel        Data Analytics           906                  36.52
+          Forecasting        Data Analytics           233                   9.39
+                  SQL             Databases           178                   7.17
+               Oracle             Databases           171                   6.89
+                 HTML       Web Development           152                   6.13
+           Statistics        Data Analytics           138                   5.56
+                Linux      Cloud and DevOps            87                   3.51
+        KPI Reporting        Data Analytics            79                   3.18
+                  CSS       Web Development            70                   2.82
+                  C++ Programming Languages            67                   2.70
+                Agile  Tools and Frameworks            67                   2.70
+                 Java Programming Languages            64                   2.58
+                 Unix      Cloud and DevOps            63                   2.54
+Business Intelligence        Data Analytics            62                   2.50
+           SQL Server             Databases            61                   2.46
+
+6. AMBIGUOUS / SPECIAL-SYMBOL SKILL AUDIT (REAL RESUMES)
+     Skill  Resumes_Detected  Share_%
+         R                13     0.52
+         C                12     0.48
+        Go                 0     0.00
+       C++                67     2.70
+        C#                38     1.53
+      .NET                30     1.21
+   Node.js                 2     0.08
+       SQL               178     7.17
+     CI/CD                 5     0.20
+      Java                64     2.58
+JavaScript                57     2.30
+     Excel               906    36.52
+
+7. SAMPLE JOB DESCRIPTION EXTRACTED SKILLS
+   Data Analyst:
+     Required (13): Business Intelligence, Dashboarding, Data Cleaning, Data Visualization, Excel, KPI Reporting, NumPy, Pandas, Power BI, Python, SQL, Statistics, Tableau
+     Preferred (23): A/B Testing, BigQuery, Data Warehousing, ETL, Forecasting, Git, Google Analytics, Jupyter Notebook, Looker, Matplotlib, MySQL, Plotly, PostgreSQL, R, Redshift, Regression Analysis, SAS, SPSS, SQL, SQL Server, Seaborn, Snowflake, Stata
+   Data Scientist / ML Engineer:
+     Required (16): A/B Testing, Data Cleaning, Data Visualization, Exploratory Data Analysis, Feature Engineering, Git, Jupyter Notebook, Machine Learning, Matplotlib, NumPy, Pandas, Python, SQL, Scikit-learn, Seaborn, Statistical Modeling
+     Preferred (20): AWS, Apache Spark, Azure, CI/CD, Deep Learning, Docker, FastAPI, Flask, Forecasting, Google Cloud Platform, Keras, LightGBM, Machine Learning, Natural Language Processing, PySpark, PyTorch, REST API, TensorFlow, Time Series Analysis, XGBoost
+   Python Backend Developer:
+     Required (18): Agile, CI/CD, Django, Docker, FastAPI, Flask, Git, GitHub, Linux, Microservices, MySQL, PostgreSQL, Pytest, Python, REST API, SQL, Scrum, Unit Testing
+     Preferred (18): .NET, AWS, Apache Airflow, Azure, C#, GitHub, GitHub Actions, Google Cloud Platform, JavaScript, Kafka, Kubernetes, MongoDB, NoSQL, Node.js, Postman, Redis, Swagger, Terraform
+
+8. LIMITATIONS
+   - Dictionary/regex extraction misses skills outside the curated taxonomy,
+     misspellings, and subtle contextual phrasing (e.g., implied skills).
+   - Mentions in resume text do not distinguish years of expertise, proficiency
+     level, or recent usage vs. one-line exposure.
+   - No human-annotated ground truth exists, so precision/recall on real resumes
+     cannot be formally reported (only deterministic unit tests + manual spot-checks).
+   - Many resumes belong to non-IT professions (Chef, Apparel, Fitness, Aviation),
+     so 0 or low technical-skill counts on non-tech categories are expected.
+
+NOTE: Original data/raw/Resume.csv and data/processed_resumes.csv were NOT modified.

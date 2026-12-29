@@ -1,0 +1,34 @@
+[SAMPLE JOB DESCRIPTION - PROJECT-CREATED FOR EDUCATIONAL PURPOSES, NOT AN ACTUAL COMPANY VACANCY]
+
+Job Title: Python Backend Developer
+
+Role Summary:
+We are looking for a Python Backend Developer to architect, develop, test, and maintain scalable server-side applications, REST APIs, and database-backed services. You will work closely with frontend engineers, DevOps, and product stakeholders to deliver reliable, secure, and well-documented software.
+
+Required Skills:
+- Strong proficiency in Python and designing REST APIs
+- Experience with at least one Python web framework: Django, Flask, or FastAPI
+- Strong database skills in SQL and relational databases such as PostgreSQL or MySQL
+- Proficiency with Git, GitHub, and automated Unit Testing (Pytest)
+- Understanding of Linux environments, Microservices architecture, and Docker containerization
+- Familiarity with CI/CD pipelines and Agile / Scrum development practices
+
+Preferred Skills:
+- Experience with NoSQL databases or caching systems such as MongoDB or Redis
+- Exposure to cloud platforms (AWS, Azure, or Google Cloud Platform)
+- Familiarity with additional backend languages or runtimes such as JavaScript, Node.js, C#, .NET, or Go
+- Knowledge of Kubernetes, Terraform, or GitHub Actions for infrastructure and deployment automation
+- Experience with Apache Airflow, Kafka, or asynchronous task queues
+- Familiarity with API testing and documentation tools such as Postman or Swagger
+
+Responsibilities:
+- Design, implement, and maintain clean, modular, and testable Python backend services and REST APIs.
+- Build efficient database schemas, migrations, and SQL queries supporting high-throughput application features.
+- Write unit and integration tests to ensure software reliability and prevent regressions.
+- Participate in code reviews, sprint planning, debugging, and performance optimization.
+- Maintain clear technical documentation for API contracts, deployment workflows, and troubleshooting runbooks.
+
+Experience / Qualifications:
+- Bachelor's degree in Computer Science, Software Engineering, Information Technology, or equivalent practical experience.
+- 1 to 3+ years of hands-on backend software development experience using Python.
+- Strong grounding in data structures, algorithms, relational modeling, and secure coding principles.

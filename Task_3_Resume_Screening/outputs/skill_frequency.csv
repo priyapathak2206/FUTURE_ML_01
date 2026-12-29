@@ -1,0 +1,100 @@
+skill,category,resume_count,percentage_of_resumes
+Excel,Data Analytics,906,36.52
+Forecasting,Data Analytics,233,9.39
+SQL,Databases,178,7.17
+Oracle,Databases,171,6.89
+HTML,Web Development,152,6.13
+Statistics,Data Analytics,138,5.56
+Linux,Cloud and DevOps,87,3.51
+KPI Reporting,Data Analytics,79,3.18
+CSS,Web Development,70,2.82
+C++,Programming Languages,67,2.7
+Agile,Tools and Frameworks,67,2.7
+Java,Programming Languages,64,2.58
+Unix,Cloud and DevOps,63,2.54
+Business Intelligence,Data Analytics,62,2.5
+SQL Server,Databases,61,2.46
+JavaScript,Programming Languages,57,2.3
+Dashboarding,Data Analytics,52,2.1
+Google Analytics,Data Analytics,52,2.1
+PHP,Programming Languages,40,1.61
+Python,Programming Languages,40,1.61
+MySQL,Databases,39,1.57
+Scrum,Tools and Frameworks,39,1.57
+C#,Programming Languages,38,1.53
+MATLAB,Programming Languages,35,1.41
+Jira,Tools and Frameworks,32,1.29
+.NET,Web Development,30,1.21
+Data Warehousing,Databases,30,1.21
+SPSS,Data Analytics,29,1.17
+SAS,Data Analytics,28,1.13
+Tableau,Data Analytics,26,1.05
+AWS,Cloud and DevOps,23,0.93
+ASP.NET,Web Development,21,0.85
+Unit Testing,Tools and Frameworks,20,0.81
+Apache,Cloud and DevOps,18,0.73
+Bash,Programming Languages,18,0.73
+jQuery,Web Development,16,0.64
+Machine Learning,Data Science and Machine Learning,14,0.56
+Perl,Programming Languages,13,0.52
+R,Programming Languages,13,0.52
+C,Programming Languages,12,0.48
+Data Mining,Data Analytics,12,0.48
+Bootstrap,Web Development,11,0.44
+Apache Spark,Tools and Frameworks,11,0.44
+Azure,Cloud and DevOps,11,0.44
+Git,Tools and Frameworks,10,0.4
+Data Visualization,Data Analytics,10,0.4
+ETL,Databases,10,0.4
+Jenkins,Cloud and DevOps,10,0.4
+REST API,Web Development,9,0.36
+GitHub,Tools and Frameworks,8,0.32
+Angular,Web Development,8,0.32
+Confluence,Tools and Frameworks,8,0.32
+Neural Networks,Data Science and Machine Learning,8,0.32
+A/B Testing,Data Science and Machine Learning,8,0.32
+Regression Analysis,Data Analytics,6,0.24
+Statistical Modeling,Data Science and Machine Learning,6,0.24
+CI/CD,Cloud and DevOps,5,0.2
+PostgreSQL,Databases,5,0.2
+React,Web Development,5,0.2
+Pandas,Data Science and Machine Learning,5,0.2
+Swift,Programming Languages,5,0.2
+MongoDB,Databases,4,0.16
+Google Cloud Platform,Cloud and DevOps,4,0.16
+Ruby,Programming Languages,4,0.16
+Time Series Analysis,Data Science and Machine Learning,4,0.16
+Computer Vision,Data Science and Machine Learning,4,0.16
+NoSQL,Databases,3,0.12
+Power BI,Data Analytics,3,0.12
+Exploratory Data Analysis,Data Science and Machine Learning,3,0.12
+TensorFlow,Data Science and Machine Learning,3,0.12
+Matplotlib,Data Analytics,3,0.12
+SQLite,Databases,3,0.12
+Microservices,Cloud and DevOps,2,0.08
+Hadoop,Tools and Frameworks,2,0.08
+Node.js,Web Development,2,0.08
+Scikit-learn,Data Science and Machine Learning,2,0.08
+Postman,Tools and Frameworks,2,0.08
+Predictive Modeling,Data Science and Machine Learning,2,0.08
+Scala,Programming Languages,2,0.08
+Looker,Data Analytics,2,0.08
+Data Cleaning,Data Analytics,2,0.08
+Stata,Data Analytics,2,0.08
+Docker,Cloud and DevOps,2,0.08
+Natural Language Processing,Data Science and Machine Learning,2,0.08
+Spring Boot,Web Development,1,0.04
+Cassandra,Databases,1,0.04
+Flask,Web Development,1,0.04
+Keras,Data Science and Machine Learning,1,0.04
+Redshift,Databases,1,0.04
+Elasticsearch,Databases,1,0.04
+Bitbucket,Tools and Frameworks,1,0.04
+GitLab,Tools and Frameworks,1,0.04
+NumPy,Data Science and Machine Learning,1,0.04
+Seaborn,Data Analytics,1,0.04
+XGBoost,Data Science and Machine Learning,1,0.04
+Deep Learning,Data Science and Machine Learning,1,0.04
+Kubernetes,Cloud and DevOps,1,0.04
+Serverless,Cloud and DevOps,1,0.04
+TypeScript,Programming Languages,1,0.04

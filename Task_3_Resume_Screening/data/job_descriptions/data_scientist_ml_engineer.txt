@@ -1,0 +1,34 @@
+[SAMPLE JOB DESCRIPTION - PROJECT-CREATED FOR EDUCATIONAL PURPOSES, NOT AN ACTUAL COMPANY VACANCY]
+
+Job Title: Data Scientist / ML Engineer
+
+Role Summary:
+We are seeking a Data Scientist / ML Engineer to design, build, evaluate, and maintain predictive modeling and NLP solutions that turn raw business and operational data into actionable insights. You will collaborate with product, analytics, and engineering teams throughout the full machine learning lifecycle.
+
+Required Skills:
+- Strong programming proficiency in Python and SQL
+- Hands-on experience with Machine Learning, Statistical Modeling, and Feature Engineering
+- Proficiency with Pandas, NumPy, and Scikit-learn
+- Experience with Data Cleaning, Exploratory Data Analysis, and Data Visualization (Matplotlib or Seaborn)
+- Version control using Git and interactive experimentation in Jupyter Notebook
+- Solid understanding of model evaluation, cross-validation, and A/B Testing
+
+Preferred Skills:
+- Experience with Deep Learning or Natural Language Processing (PyTorch, TensorFlow, or Keras)
+- Exposure to gradient boosting libraries such as XGBoost or LightGBM
+- Familiarity with cloud platforms (AWS, Azure, or Google Cloud Platform)
+- Experience deploying ML workflows with Docker, REST APIs, FastAPI, or Flask
+- Knowledge of Time Series Analysis, Forecasting, or CI/CD practices
+- Familiarity with Apache Spark or PySpark for large-scale data processing
+
+Responsibilities:
+- Clean, preprocess, and analyze structured and unstructured datasets to uncover patterns and business opportunities.
+- Design, train, validate, and document reproducible machine learning and predictive modeling pipelines.
+- Communicate modeling methodology, evaluation metrics, assumptions, and limitations clearly to non-technical stakeholders.
+- Partner with backend and data engineering teams to transition validated models into production APIs and batch pipelines.
+- Monitor data quality, drift, and ongoing model performance after deployment.
+
+Experience / Qualifications:
+- Bachelor's or Master's degree in Computer Science, Data Science, Statistics, Mathematics, Engineering, or a related quantitative field.
+- 1 to 3+ years of practical experience in data science, machine learning, or applied analytics (or equivalent portfolio/project experience).
+- Strong analytical thinking, problem-solving ability, and clear written and verbal communication.

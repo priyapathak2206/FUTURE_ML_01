@@ -1,0 +1,71 @@
+TASK 3: RESUME SCREENING - TEXT PREPROCESSING REPORT (PHASE 2)
+Future Interns Machine Learning Internship
+========================================================================
+
+1. INPUT & OUTPUT FILES
+   Raw CSV (unchanged):   data/raw/Resume.csv (56,273,235 bytes)
+   Raw CSV SHA-256:       816a7cd985a9a41e3ce8d1e83cb7e1beb1e854a89c1cf1fd0d75494faaa0559d
+   Processed CSV:         data/processed_resumes.csv (14,434,550 bytes)
+   Processed CSV columns: ID, Category, clean_resume_text, word_count, character_count
+
+2. ROW COUNT AUDIT
+   Original raw rows:                2,484
+   Removed whitespace-only rows:     1 (IDs: [12632728])
+   Removed duplicate Resume_str:     2 (IDs: [28398216, 37473139])
+   Final cleaned rows retained:      2,481
+   Unique categories preserved:      24
+
+3. DATA QUALITY & DUPLICATE CHECKS (PROCESSED)
+   NaN values across all columns:    0
+   Empty/blank clean_resume_text:    0
+   Zero-word rows:                   0
+   Duplicate IDs:                    0
+   Duplicate clean_resume_text:      0
+
+4. PII REDACTION VERIFICATION
+                     Before_Cleaning  After_Cleaning
+Email-like                        19               0
+Phone-like                        56               0
+URL/LinkedIn/GitHub               99               0
+SSN-like                           0               0
+
+5. BOILERPLATE & HTML ENTITY CLEANUP
+   'Company Name' markers:           2,481 -> 0
+   'City , State' markers:           2,360 -> 0
+   Standard HTML entities:           4 -> 0
+
+6. TECHNICAL TERM PRESERVATION (CASE-SENSITIVE, REAL RESUMES)
+            Before_Cleaning  After_Cleaning  Preserved
+C++                      64              64       True
+C#                       38              38       True
+.NET                     18              18       True
+Node.js                   0               0       True
+SQL                     177             177       True
+CI/CD                     0               0       True
+JavaScript               47              47       True
+Python                   39              39       True
+   Synthetic unit test: PASSED (C++, C#, .NET, Node.js, SQL, CI/CD, JavaScript, Python preserved;
+                        fake email, phone, GitHub URL, LinkedIn URL, placeholders, &rsquo; removed).
+
+7. CLEANED TEXT LENGTH STATISTICS
+       word_count  character_count
+count     2481.00          2481.00
+mean       781.93          5783.74
+std        366.16          2659.49
+min         95.00           597.00
+5%         283.00          2080.00
+25%        625.00          4677.00
+50%        728.00          5403.00
+75%        901.00          6685.00
+95%       1356.00         10078.00
+max       5168.00         35090.00
+
+8. OUTPUTS CREATED
+   - notebooks/02_resume_text_preprocessing.ipynb
+   - data/processed_resumes.csv
+   - outputs/text_preprocessing_report.txt
+   - outputs/resume_text_length_distribution.png
+   - outputs/category_distribution_cleaned.png
+
+NOTE: Original data/raw/Resume.csv was NOT modified. No skill extraction,
+job descriptions, matching, or ranking was implemented in Phase 2.

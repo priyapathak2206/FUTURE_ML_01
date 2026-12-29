@@ -1,0 +1,34 @@
+[SAMPLE JOB DESCRIPTION - PROJECT-CREATED FOR EDUCATIONAL PURPOSES, NOT AN ACTUAL COMPANY VACANCY]
+
+Job Title: Data Analyst
+
+Role Summary:
+We are seeking a detail-oriented Data Analyst to transform business datasets into clear reports, dashboards, and actionable insights that support strategic decision-making. You will partner with operations, finance, marketing, and product teams to define metrics, validate data quality, and answer business questions.
+
+Required Skills:
+- Strong proficiency in SQL for querying, joining, and aggregating relational data
+- Advanced proficiency in Microsoft Excel (pivot tables, lookup formulas, analytical modeling)
+- Experience with Data Visualization and Business Intelligence tools such as Tableau or Power BI
+- Working knowledge of Python for Data Cleaning and analysis (Pandas and NumPy)
+- Strong grounding in Statistics, KPI Reporting, and Dashboarding
+- Experience with data validation, trend analysis, and clear stakeholder communication
+
+Preferred Skills:
+- Familiarity with R programming or statistical packages such as SPSS, SAS, or Stata
+- Experience with ETL workflows, Data Warehousing, Snowflake, BigQuery, or Redshift
+- Exposure to Matplotlib, Seaborn, Plotly, or Looker for reporting and visualization
+- Understanding of A/B Testing, Regression Analysis, or Forecasting techniques
+- Familiarity with Google Analytics and relational databases like PostgreSQL, MySQL, or SQL Server
+- Basic familiarity with Git and Jupyter Notebook for reproducible analysis
+
+Responsibilities:
+- Extract, clean, reconcile, and analyze structured datasets from SQL databases and spreadsheet sources.
+- Build, automate, and maintain executive dashboards and recurring KPI reports in Tableau or Power BI.
+- Identify trends, anomalies, and business opportunities using descriptive and exploratory statistical analysis.
+- Collaborate with cross-functional stakeholders to clarify reporting requirements and translate questions into metrics.
+- Document data definitions, transformation logic, and quality caveats to ensure trustworthy reporting.
+
+Experience / Qualifications:
+- Bachelor's degree in Data Analytics, Statistics, Economics, Mathematics, Business, Computer Science, or a related field.
+- 1 to 2+ years of experience in data analysis, business intelligence, or reporting (or strong project portfolio).
+- Strong attention to detail and the ability to present technical findings clearly to non-technical audiences.
